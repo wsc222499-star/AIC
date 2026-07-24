@@ -1,0 +1,15 @@
+[project]
+name = "aic-tourism-content-api"
+version = "1.0.0"
+description = "景区官方讲解词多平台 AI 转换 API"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

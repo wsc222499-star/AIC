@@ -1,0 +1,64 @@
+{
+  "info": {
+    "_postman_id": "07ef97ba-acde-46ef-a69c-94f850f3e8cb",
+    "name": "AIC 文旅内容 AI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Convert All Platforms",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"source_text\":\"清源古镇始建于明洪武二十年（1387年），位于云州市青溪县。镇内听雨桥由工匠周启明主持修建，现存古桥七座。旺季参考票价为80元，实际价格请以景区当天公告为准。\",\"platform\":\"all\",\"audience\":\"年轻游客\",\"goal\":\"收藏种草\",\"tone\":\"自然松弛\",\"video_duration\":\"15s\"}"
+        },
+        "url": "{{baseUrl}}/api/convert"
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/history?page=1&page_size=20"
+      }
+    },
+    {
+      "name": "Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"conversion_id\":\"replace-with-record-id\",\"platform\":\"xiaohongshu\",\"rating\":5,\"comment\":\"结构清晰\"}"
+        },
+        "url": "{{baseUrl}}/api/feedback"
+      }
+    }
+  ]
+}
+
