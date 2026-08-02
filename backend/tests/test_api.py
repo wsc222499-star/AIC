@@ -66,6 +66,46 @@ def test_streaming_sse_contract(client):
     assert '"platform": "xiaohongshu"' in content
 
 
+def test_generate_image_in_demo_mode(client):
+    response = client.post(
+        "/api/images/generate",
+        json={
+            "prompt": (
+                "清晨薄雾中的江南古镇，纪实旅行摄影，"
+                "画面自然真实，不添加文字或水印"
+            ),
+            "size": "1024x1536",
+            "quality": "medium",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["provider"] == "demo"
+    assert body["model"] == "local-preview"
+    assert body["image_url"].startswith("data:image/svg+xml;base64,")
+    assert body["size"] == "1024x1536"
+
+
+def test_generate_image_validates_prompt_and_privacy(client):
+    invalid = client.post(
+        "/api/images/generate",
+        json={"prompt": "太短", "size": "1024x1024", "quality": "low"},
+    )
+    assert invalid.status_code == 422
+    assert invalid.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    private = client.post(
+        "/api/images/generate",
+        json={
+            "prompt": "为游客姓名张三和手机号13800138000制作一张个人旅行海报",
+            "size": "1024x1024",
+            "quality": "low",
+        },
+    )
+    assert private.status_code == 422
+    assert private.json()["error"]["code"] == "SENSITIVE_DATA_REJECTED"
+
+
 def test_privacy_rejected_before_conversion(client):
     private_source = (
         "这是纯合成隐私测试：游客姓名张三，家庭住址幸福路八号，"
@@ -96,4 +136,3 @@ def test_validation_and_missing_feedback_record(client):
         },
     )
     assert missing.status_code == 404
-

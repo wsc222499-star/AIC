@@ -29,6 +29,9 @@ export const getHistory = (params = {}) =>
 export const submitFeedback = (payload) =>
   client.post('/feedback', payload).then((response) => response.data)
 
+export const generateImage = (payload) =>
+  client.post('/images/generate', payload, { timeout: 130000 }).then((response) => response.data)
+
 function parseEvent(block) {
   let event = 'message'
   const data = []
@@ -72,4 +75,3 @@ export async function streamConvert(payload, onEvent, signal) {
     if (parsed) onEvent(parsed)
   }
 }
-

@@ -46,7 +46,7 @@ app = FastAPI(
     title=settings.app_name,
     description=(
         "输入景区官方讲解词，生成小红书、短视频和朋友圈内容，"
-        "并执行隐私拦截与事实一致性校验。"
+        "生成文旅宣传图片，并执行隐私拦截与事实一致性校验。"
     ),
     version="1.0.0",
     docs_url="/docs",

@@ -1,9 +1,10 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { Clock, MagicStick, Menu, Promotion, Reading, VideoPlay } from '@element-plus/icons-vue'
+import { Clock, MagicStick, Menu, Picture, Promotion, Reading, VideoPlay } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import FactPanel from './components/FactPanel.vue'
 import HistoryDrawer from './components/HistoryDrawer.vue'
+import ImageGenerator from './components/ImageGenerator.vue'
 import ResultPanel from './components/ResultPanel.vue'
 import { getHealth, getHistory, streamConvert, submitFeedback } from './api/client'
 
@@ -195,7 +196,7 @@ onBeforeUnmount(() => abortController.value?.abort())
           <p>锁定事实底稿，一键适配小红书、短视频和朋友圈；内容更会传播，事实不被改写。</p>
         </div>
         <dl>
-          <div><dt>3</dt><dd>平台内容</dd></div>
+          <div><dt>4</dt><dd>内容与图片</dd></div>
           <div><dt>SSE</dt><dd>流式输出</dd></div>
           <div><dt>≥99%</dt><dd>事实目标</dd></div>
         </dl>
@@ -302,6 +303,7 @@ onBeforeUnmount(() => abortController.value?.abort())
             <li><span><MagicStick /></span><div><strong>平台改写</strong><small>三套 Prompt 独立控制调性</small></div></li>
             <li><span><VideoPlay /></span><div><strong>流式呈现</strong><small>SSE 推送生成状态和内容</small></div></li>
             <li><span><Menu /></span><div><strong>独立校验</strong><small>阻止新增事实和主体改绑</small></div></li>
+            <li><span><Picture /></span><div><strong>视觉生成</strong><small>独立模型生成宣传图片</small></div></li>
           </ol>
           <div class="guardrail-note">
             <strong>事实红线</strong>
@@ -323,6 +325,8 @@ onBeforeUnmount(() => abortController.value?.abort())
         :streaming="generating"
         @feedback="openFeedback"
       />
+
+      <ImageGenerator :source="sourceText" />
     </main>
 
     <footer class="site-footer">
@@ -354,4 +358,3 @@ onBeforeUnmount(() => abortController.value?.abort())
     </el-dialog>
   </div>
 </template>
-

@@ -22,6 +22,14 @@ class Settings(BaseSettings):
     ai_temperature: float = 0.7
     ai_allow_demo_fallback: bool = True
 
+    image_provider: Literal["demo", "openai", "custom"] = "demo"
+    image_api_key: str = ""
+    image_base_url: str = "https://api.openai.com/v1"
+    image_model: str = "gpt-image-2"
+    image_generation_path: str = "/images/generations"
+    image_timeout_seconds: float = 120.0
+    image_allow_demo_fallback: bool = True
+
     rate_limit_per_minute: int = 30
     cache_ttl_seconds: int = 600
     max_source_length: int = 12_000
@@ -46,6 +54,23 @@ class Settings(BaseSettings):
     def chat_url(self) -> str:
         path = self.ai_chat_path if self.ai_chat_path.startswith("/") else f"/{self.ai_chat_path}"
         return f"{self.ai_base_url.rstrip('/')}{path}"
+
+    @property
+    def image_enabled(self) -> bool:
+        return (
+            self.image_provider != "demo"
+            and bool(self.image_api_key.strip())
+            and bool(self.image_model.strip())
+        )
+
+    @property
+    def image_url(self) -> str:
+        path = (
+            self.image_generation_path
+            if self.image_generation_path.startswith("/")
+            else f"/{self.image_generation_path}"
+        )
+        return f"{self.image_base_url.rstrip('/')}{path}"
 
     @property
     def cors_origin_list(self) -> list[str]:
