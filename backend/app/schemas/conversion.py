@@ -117,3 +117,38 @@ class HealthResponse(BaseModel):
     model: Optional[str]
     ai_enabled: bool
 
+
+class ImageSize(str, Enum):
+    square = "1024x1024"
+    landscape = "1536x1024"
+    portrait = "1024x1536"
+
+
+class ImageQuality(str, Enum):
+    low = "low"
+    medium = "medium"
+    high = "high"
+
+
+class ImageGenerateRequest(BaseModel):
+    prompt: str = Field(min_length=10, max_length=2000)
+    size: ImageSize = ImageSize.portrait
+    quality: ImageQuality = ImageQuality.medium
+
+    @field_validator("prompt")
+    @classmethod
+    def clean_prompt(cls, value: str) -> str:
+        cleaned = value.replace("\r\n", "\n").replace("\r", "\n").strip()
+        if len(cleaned) < 10:
+            raise ValueError("生图提示词至少需要 10 个字符")
+        return cleaned
+
+
+class ImageGenerateResponse(BaseModel):
+    image_url: str
+    prompt: str
+    provider: str
+    model: str
+    size: ImageSize
+    quality: ImageQuality
+    created_at: datetime

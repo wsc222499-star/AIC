@@ -1,5 +1,6 @@
 import asyncio
 import json
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
@@ -14,6 +15,8 @@ from app.schemas import (
     FeedbackCreate,
     FeedbackResponse,
     HistoryResponse,
+    ImageGenerateRequest,
+    ImageGenerateResponse,
 )
 from app.schemas.conversion import HealthResponse
 from app.services.conversion_service import (
@@ -22,10 +25,12 @@ from app.services.conversion_service import (
     get_history,
 )
 from app.services.fact_service import enforce_privacy
+from app.services.image_service import ImageService
 
 
 router = APIRouter()
 rate_limiter = SlidingWindowRateLimiter(settings.rate_limit_per_minute)
+image_service = ImageService()
 
 
 def rate_limit(request: Request) -> None:
@@ -113,6 +118,33 @@ async def convert_stream(
             "X-Accel-Buffering": "no",
             "Connection": "keep-alive",
         },
+    )
+
+
+@router.post(
+    "/images/generate",
+    response_model=ImageGenerateResponse,
+    tags=["images"],
+    summary="根据提示词生成文旅宣传图片",
+)
+async def generate_image(
+    payload: ImageGenerateRequest,
+    _: None = Depends(rate_limit),
+) -> ImageGenerateResponse:
+    enforce_privacy(payload.prompt)
+    result = await image_service.generate(
+        payload.prompt,
+        payload.size.value,
+        payload.quality.value,
+    )
+    return ImageGenerateResponse(
+        image_url=result.image_url,
+        prompt=payload.prompt,
+        provider=result.provider,
+        model=result.model,
+        size=payload.size,
+        quality=payload.quality,
+        created_at=datetime.now(timezone.utc),
     )
 
 

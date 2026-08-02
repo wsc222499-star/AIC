@@ -42,6 +42,30 @@
 
 参数：`page`、`page_size`、`platform`。
 
+## POST `/api/images/generate`
+
+根据提示词生成一张文旅宣传图片。支持竖版、方形和横版画幅：
+
+```json
+{
+  "prompt": "清晨薄雾中的江南古镇，纪实旅行摄影，不添加文字或水印",
+  "size": "1024x1536",
+  "quality": "medium"
+}
+```
+
+`size` 支持 `1024x1536`、`1024x1024`、`1536x1024`；`quality` 支持
+`low`、`medium`、`high`。响应中的 `image_url` 可能是 base64 data URL 或图片地址。
+
+默认 `IMAGE_PROVIDER=demo`，返回本地演示预览。在线生成可配置：
+
+```dotenv
+IMAGE_PROVIDER=openai
+IMAGE_API_KEY=your-secret-key
+IMAGE_BASE_URL=https://api.openai.com/v1
+IMAGE_MODEL=gpt-image-2
+```
+
 ## POST `/api/feedback`
 
 ```json
@@ -57,4 +81,3 @@
 
 - `GET /api/health`
 - `GET /api/metrics`
-

@@ -17,6 +17,12 @@ services:
       AI_MODEL: ${AI_MODEL:-}
       AI_CHAT_PATH: ${AI_CHAT_PATH:-/chat/completions}
       AI_ALLOW_DEMO_FALLBACK: ${AI_ALLOW_DEMO_FALLBACK:-true}
+      IMAGE_PROVIDER: ${IMAGE_PROVIDER:-demo}
+      IMAGE_API_KEY: ${IMAGE_API_KEY:-}
+      IMAGE_BASE_URL: ${IMAGE_BASE_URL:-https://api.openai.com/v1}
+      IMAGE_MODEL: ${IMAGE_MODEL:-gpt-image-2}
+      IMAGE_GENERATION_PATH: ${IMAGE_GENERATION_PATH:-/images/generations}
+      IMAGE_ALLOW_DEMO_FALLBACK: ${IMAGE_ALLOW_DEMO_FALLBACK:-true}
       SAVE_HISTORY: ${SAVE_HISTORY:-true}
     volumes:
       - aic_data:/app/data

@@ -6,6 +6,8 @@ from app.schemas.conversion import (
     FeedbackResponse,
     HistoryItem,
     HistoryResponse,
+    ImageGenerateRequest,
+    ImageGenerateResponse,
     ValidationReport,
 )
 
@@ -17,6 +19,7 @@ __all__ = [
     "FeedbackResponse",
     "HistoryItem",
     "HistoryResponse",
+    "ImageGenerateRequest",
+    "ImageGenerateResponse",
     "ValidationReport",
 ]
-

@@ -5,6 +5,7 @@
 - 小红书种草文：姐妹感、emoji、钩子、标签、封面建议；
 - 短视频脚本：15 秒/60 秒版本、黄金开场、口播、分镜和节奏；
 - 朋友圈/海报：精炼文案、海报金句、九宫格拍摄建议。
+- 文旅宣传图：根据讲解词或自定义提示词生成竖版、方形或横版图片。
 
 系统会在模型调用前锁定地点、年代、人物、数字、票价和典故，生成后再次执行独立事实校验。发现新增硬事实、关系冲突或主体改绑时，结果会被标记为不可发布。
 
@@ -64,6 +65,11 @@ AI_PROVIDER=openai
 AI_API_KEY=your-secret-key
 AI_BASE_URL=https://api.openai.com/v1
 AI_MODEL=your-model
+
+IMAGE_PROVIDER=openai
+IMAGE_API_KEY=your-secret-key
+IMAGE_BASE_URL=https://api.openai.com/v1
+IMAGE_MODEL=gpt-image-2
 ```
 
 `AI_PROVIDER` 支持 `openai`、`qwen`、`wenxin`、`custom`。这些模式统一调用 OpenAI 兼容的 Chat Completions 接口；使用国产模型时，将 `AI_BASE_URL`、`AI_CHAT_PATH` 和 `AI_MODEL` 改为服务商提供的兼容端点及模型名称。
@@ -76,6 +82,7 @@ API Key 只由 FastAPI 后端读取，不会进入 Vue 构建产物或浏览器�
 |---|---|---|
 | POST | `/api/convert` | 非流式生成平台内容 |
 | POST | `/api/convert/stream` | SSE 流式生成 |
+| POST | `/api/images/generate` | 生成文旅宣传图片 |
 | GET | `/api/history` | 查询 SQLite 历史记录 |
 | POST | `/api/feedback` | 保存结果评分与建议 |
 | GET | `/api/health` | 服务和模型状态 |
@@ -139,4 +146,3 @@ make test
 ## License
 
 MIT
-
